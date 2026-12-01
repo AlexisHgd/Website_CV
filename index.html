@@ -1,130 +1,246 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en" data-lang="en" data-design="lab"
+      data-title-en="Alexis — Computer Vision & Deep Learning"
+      data-title-fr="Alexis — Vision par ordinateur & Deep Learning">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Portfolio de projets en vision par ordinateur : détection d'objets, segmentation et traitement d'image.">
-    <title>Portfolio Computer Vision</title>
+    <meta name="description" content="Computer vision portfolio: U-Net segmentation, face recognition, object detection and an in-depth guide from intuition to code.">
+    <meta name="theme-color" content="#0b0f14">
+    <title>Alexis — Computer Vision & Deep Learning</title>
+    <script>/* Applique langue et design avant l'affichage (évite le flash). */
+    try{var q=new URLSearchParams(location.search),r=document.documentElement,l=q.get('lang')||localStorage.getItem('lang'),d=q.get('design')||localStorage.getItem('design');if(l==='fr'||l==='en'){r.lang=l;r.dataset.lang=l}if(d)r.dataset.design=d}catch(e){}</script>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<a class="skip-link" href="#main"><span lang="en">Skip to content</span><span lang="fr">Aller au contenu</span></a>
 
-    <header class="site-header">
-        <nav class="nav">
-            <a href="#" class="logo">CV<span>/</span>Vision</a>
-            <ul class="nav-links">
-                <li><a href="#about">À propos</a></li>
-                <li><a href="#projects">Projets</a></li>
-                <li><a href="#demo">Démo</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </nav>
-        <div class="hero">
-            <h1>Projets Computer Vision</h1>
-            <p>Détection d'objets, segmentation et traitement d'image.</p>
-            <a href="#projects" class="btn">Voir mes projets</a>
+<header class="site-header">
+    <nav class="nav" aria-label="Main">
+        <a href="index.html" class="logo">alexis<span>.vision</span></a>
+        <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links">
+            <span class="sr-only"><span lang="en">Menu</span><span lang="fr">Menu</span></span>
+            <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <ul class="nav-links" id="nav-links">
+            <li><a href="#about"><span lang="en">About</span><span lang="fr">À propos</span></a></li>
+            <li><a href="computer-vision.html"><span lang="en">Learn CV</span><span lang="fr">Comprendre la CV</span></a></li>
+            <li><a href="#projects"><span lang="en">Projects</span><span lang="fr">Projets</span></a></li>
+            <li><a href="#demo"><span lang="en">Demo</span><span lang="fr">Démo</span></a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="lang-switch" role="group" aria-label="Language / Langue">
+            <button data-set-lang="en" aria-pressed="true">EN</button>
+            <button data-set-lang="fr" aria-pressed="false">FR</button>
         </div>
-    </header>
+    </nav>
+</header>
 
-    <main>
-        <!-- À PROPOS -->
-        <section id="about" class="section">
-            <h2>À propos</h2>
-            <p>
-                <!-- TODO : remplace ce texte par ta présentation -->
-                Passionné par la vision par ordinateur, je développe des solutions de détection,
-                de suivi et d'analyse d'images avec Python, OpenCV et le deep learning.
+<main id="main">
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-text">
+            <p class="eyebrow">Computer Vision · Deep Learning · PyTorch</p>
+            <h1>
+                <span lang="en">Teaching machines to <em>see</em>, one pixel at a time.</span>
+                <span lang="fr">Apprendre aux machines à <em>voir</em>, pixel par pixel.</span>
+            </h1>
+            <p class="lead">
+                <span lang="en">I build segmentation, detection and recognition models — and explain how they work, from intuition to mathematics to code.</span>
+                <span lang="fr">Je conçois des modèles de segmentation, de détection et de reconnaissance — et j'explique leur fonctionnement, de l'intuition aux mathématiques jusqu'au code.</span>
             </p>
-            <ul class="skills">
-                <li>Python</li>
-                <li>OpenCV</li>
-                <li>PyTorch</li>
-                <li>YOLO</li>
-                <li>NumPy</li>
-                <li>scikit-image</li>
-            </ul>
-        </section>
+            <div class="actions">
+                <a href="computer-vision.html" class="btn"><span lang="en">Read the guide</span><span lang="fr">Lire le guide</span></a>
+                <a href="#projects" class="btn btn-ghost"><span lang="en">See projects</span><span lang="fr">Voir les projets</span></a>
+            </div>
+        </div>
+        <figure class="hero-visual">
+            <img src="images/segmentation_demo.svg" alt="" width="640" height="400">
+        </figure>
+    </section>
 
-        <!-- PROJETS -->
-        <section id="projects" class="section">
-            <h2>Projets</h2>
-            <div class="grid">
-                <!-- Pour ajouter un projet : copie un bloc <article class="card"> -->
-                <article class="card">
-                    <div class="demo-box">
-                        <img src="images/face_detect_demo.jpg" alt="Démo détection de visage"
-                             onerror="this.parentElement.classList.add('empty'); this.remove();">
-                    </div>
-                    <h3>Détection de visages</h3>
-                    <p>Algorithme utilisant Haar Cascades pour détecter les visages en temps réel.</p>
-                    <ul class="tags"><li>OpenCV</li><li>Haar Cascades</li><li>Temps réel</li></ul>
-                    <a href="https://github.com/TON-PROFIL/TON-REPO" class="btn">Voir le code Python</a>
-                </article>
+    <!-- ABOUT -->
+    <section id="about" class="section">
+        <h2><span lang="en">About</span><span lang="fr">À propos</span></h2>
+        <!-- TODO : personnaliser la présentation -->
+        <p lang="en">I'm passionate about computer vision and deep learning. I design and train models with Python and PyTorch, and I'm especially interested in semantic segmentation applied to agriculture and the environment.</p>
+        <p lang="fr">Passionné de vision par ordinateur et de deep learning, je conçois et entraîne des modèles avec Python et PyTorch. Je m'intéresse particulièrement à la segmentation sémantique appliquée à l'agriculture et à l'environnement.</p>
+        <ul class="chips">
+            <li>Python</li><li>PyTorch</li><li>OpenCV</li><li>U-Net</li><li>YOLO</li><li>ONNX</li><li>NumPy</li>
+        </ul>
+    </section>
 
-                <article class="card">
-                    <div class="demo-box">
-                        <img src="images/object_detect_demo.jpg" alt="Démo détection d'objets"
-                             onerror="this.parentElement.classList.add('empty'); this.remove();">
+    <!-- LEARN -->
+    <section id="learn" class="section">
+        <h2><span lang="en">Computer vision, from intuition to code</span><span lang="fr">La vision par ordinateur, de l'intuition au code</span></h2>
+        <p class="muted">
+            <span lang="en">A research-style guide in three steps, built around the U-Net architecture.</span>
+            <span lang="fr">Un guide de recherche en trois étapes, construit autour de l'architecture U-Net.</span>
+        </p>
+        <ol class="steps">
+            <li>
+                <a href="computer-vision.html#intro">
+                    <span class="step-num">01</span>
+                    <h3><span lang="en">Intuition</span><span lang="fr">Intuition</span></h3>
+                    <p><span lang="en">What computer vision is, its tasks and why deep learning changed everything.</span><span lang="fr">Ce qu'est la vision par ordinateur, ses tâches et pourquoi le deep learning a tout changé.</span></p>
+                </a>
+            </li>
+            <li>
+                <a href="computer-vision.html#maths">
+                    <span class="step-num">02</span>
+                    <h3><span lang="en">Mathematics</span><span lang="fr">Mathématiques</span></h3>
+                    <p><span lang="en">Convolutions, downsampling, upsampling, skip connections and loss functions.</span><span lang="fr">Convolutions, sous-échantillonnage, sur-échantillonnage, connexions résiduelles et fonctions de perte.</span></p>
+                </a>
+            </li>
+            <li>
+                <a href="computer-vision.html#code">
+                    <span class="step-num">03</span>
+                    <h3><span lang="en">Code</span><span lang="fr">Code</span></h3>
+                    <p><span lang="en">A U-Net in PyTorch, its training loop, and running it in the browser.</span><span lang="fr">Un U-Net en PyTorch, sa boucle d'entraînement et son exécution dans le navigateur.</span></p>
+                </a>
+            </li>
+        </ol>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="section">
+        <h2><span lang="en">Projects</span><span lang="fr">Projets</span></h2>
+        <div class="grid">
+            <article class="card">
+                <img class="card-img" src="images/segmentation_demo.svg" alt="Semantic segmentation example (placeholder)" width="640" height="400" loading="lazy">
+                <div class="card-body">
+                    <h3><span lang="en">U-Net segmentation</span><span lang="fr">Segmentation U-Net</span></h3>
+                    <p><span lang="en">Pixel-wise semantic segmentation with an encoder–decoder network, written from scratch in PyTorch.</span><span lang="fr">Segmentation sémantique pixel par pixel avec un réseau encodeur–décodeur, écrit de zéro en PyTorch.</span></p>
+                    <ul class="tags"><li>U-Net</li><li>PyTorch</li><li>Dice loss</li></ul>
+                    <div class="card-links">
+                        <a href="computer-vision.html#unet"><span lang="en">Read the theory</span><span lang="fr">Lire la théorie</span> →</a>
+                        <a href="https://github.com/AlexisHgd">GitHub →</a>
                     </div>
-                    <h3>Détection d'objets</h3>
-                    <p>Détection multi-classes avec un modèle YOLO pré-entraîné, fine-tuné sur un jeu de données personnalisé.</p>
+                </div>
+            </article>
+
+            <article class="card">
+                <img class="card-img" src="images/face_detect_demo.svg" alt="Face recognition example (placeholder)" width="640" height="400" loading="lazy">
+                <div class="card-body">
+                    <span class="badge"><span lang="en">In progress</span><span lang="fr">En cours</span></span>
+                    <h3>Face ID</h3>
+                    <p><span lang="en">Face detection, alignment and identity verification with embeddings trained by triplet loss.</span><span lang="fr">Détection, alignement et vérification d'identité par embeddings entraînés avec une triplet loss.</span></p>
+                    <ul class="tags"><li>Embeddings</li><li>Triplet loss</li><li>PyTorch</li></ul>
+                    <div class="card-links">
+                        <a href="computer-vision.html#next"><span lang="en">How it works</span><span lang="fr">Fonctionnement</span> →</a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="card">
+                <img class="card-img" src="images/object_detect_demo.svg" alt="Object detection example (placeholder)" width="640" height="400" loading="lazy">
+                <div class="card-body">
+                    <h3><span lang="en">Object detection</span><span lang="fr">Détection d'objets</span></h3>
+                    <p><span lang="en">Multi-class detection with a YOLO model fine-tuned on a custom dataset.</span><span lang="fr">Détection multi-classes avec un modèle YOLO fine-tuné sur un jeu de données personnalisé.</span></p>
                     <ul class="tags"><li>YOLO</li><li>PyTorch</li></ul>
-                    <a href="https://github.com/TON-PROFIL/TON-REPO" class="btn">Voir le code Python</a>
-                </article>
-
-                <article class="card">
-                    <div class="demo-box">
-                        <img src="images/segmentation_demo.jpg" alt="Démo segmentation"
-                             onerror="this.parentElement.classList.add('empty'); this.remove();">
+                    <div class="card-links">
+                        <a href="https://github.com/AlexisHgd">GitHub →</a>
                     </div>
-                    <h3>Segmentation d'image</h3>
-                    <p>Segmentation sémantique pixel par pixel avec une architecture U-Net.</p>
-                    <ul class="tags"><li>U-Net</li><li>Segmentation</li></ul>
-                    <a href="https://github.com/TON-PROFIL/TON-REPO" class="btn">Voir le code Python</a>
-                </article>
-            </div>
-        </section>
+                </div>
+            </article>
+        </div>
 
-        <!-- DÉMO INTERACTIVE -->
-        <section id="demo" class="section">
-            <h2>Démo interactive</h2>
-            <p>Charge une image et applique des traitements classiques, calculés directement dans ton navigateur.</p>
-            <div class="demo-controls">
-                <label class="btn btn-outline">
-                    Choisir une image
-                    <input type="file" id="demo-file" accept="image/*" hidden>
+        <!-- AGRIVISION : lien vers le futur site -->
+        <aside class="feature" id="agrivision">
+            <img src="images/agri_parcels.svg" alt="Aerial view of field parcels with damaged areas highlighted (placeholder)" width="640" height="400" loading="lazy">
+            <div>
+                <span class="badge"><span lang="en">Coming soon</span><span lang="fr">Bientôt</span></span>
+                <h3>AgriVision</h3>
+                <p>
+                    <span lang="en">Applying segmentation to agriculture: mapping field parcels and measuring damage from wild boars, storms, floods and other environmental events, from aerial and satellite imagery.</span>
+                    <span lang="fr">La segmentation appliquée à l'agriculture : délimiter les parcelles et mesurer les dégâts de sangliers, d'intempéries, d'inondations et d'autres événements environnementaux à partir d'images aériennes et satellites.</span>
+                </p>
+                <ul class="tags">
+                    <li lang="en">Wild boar damage</li><li lang="fr">Dégâts de sangliers</li>
+                    <li lang="en">Storms</li><li lang="fr">Intempéries</li>
+                    <li lang="en">Floods</li><li lang="fr">Inondations</li>
+                </ul>
+                <!-- TODO : remplacer href par l'URL du futur site -->
+                <a class="btn btn-ghost" href="#agrivision" aria-disabled="true"><span lang="en">Visit AgriVision (soon)</span><span lang="fr">Découvrir AgriVision (bientôt)</span></a>
+            </div>
+        </aside>
+    </section>
+
+    <!-- DEMO -->
+    <section id="demo" class="section">
+        <h2><span lang="en">Interactive demo</span><span lang="fr">Démo interactive</span></h2>
+        <p class="muted">
+            <span lang="en">Load an image and apply classic convolution filters, computed in your browser — the same operation that powers CNNs.</span>
+            <span lang="fr">Chargez une image et appliquez des filtres de convolution classiques, calculés dans votre navigateur — l'opération même qui fait fonctionner les CNN.</span>
+        </p>
+        <div class="demo-controls">
+            <label class="btn btn-ghost">
+                <span lang="en">Choose an image</span><span lang="fr">Choisir une image</span>
+                <input type="file" id="demo-file" accept="image/*" hidden>
+            </label>
+            <select id="demo-filter" data-i18n='{"aria-label":["Filter","Traitement"]}' aria-label="Filter">
+                <option value="original" data-i18n='{"text":["Original","Original"]}'>Original</option>
+                <option value="grayscale" data-i18n='{"text":["Grayscale","Niveaux de gris"]}'>Grayscale</option>
+                <option value="threshold" data-i18n='{"text":["Threshold","Seuillage"]}'>Threshold</option>
+                <option value="blur" data-i18n='{"text":["Gaussian blur","Flou gaussien"]}'>Gaussian blur</option>
+                <option value="sobel" data-i18n='{"text":["Edges (Sobel)","Contours (Sobel)"]}'>Edges (Sobel)</option>
+            </select>
+            <label class="slider" id="threshold-wrap">
+                <span lang="en">Threshold</span><span lang="fr">Seuil</span>
+                <input type="range" id="demo-threshold" min="0" max="255" value="128">
+                <output id="threshold-value">128</output>
+            </label>
+        </div>
+        <canvas id="demo-canvas" width="640" height="400"></canvas>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section">
+        <h2>Contact</h2>
+        <div class="contact">
+            <div>
+                <p>
+                    <span lang="en">A question, a collaboration, an internship or job opportunity? Send me a message — I usually reply within 48 hours.</span>
+                    <span lang="fr">Une question, une collaboration, un stage ou une offre d'emploi ? Envoyez-moi un message — je réponds en général sous 48 heures.</span>
+                </p>
+                <ul class="contact-links">
+                    <li><a href="https://github.com/AlexisHgd">GitHub</a></li>
+                    <!-- TODO : lien LinkedIn -->
+                    <li><a href="https://www.linkedin.com/">LinkedIn</a></li>
+                </ul>
+            </div>
+            <!-- TODO : data-endpoint = URL Formspree (ou autre) ; sinon le formulaire ouvre le client mail vers data-email -->
+            <form id="contact-form" class="contact-form" data-endpoint="" data-email="your.name@example.com" novalidate>
+                <label><span lang="en">Name</span><span lang="fr">Nom</span>
+                    <input name="name" required autocomplete="name">
                 </label>
-                <select id="demo-filter" aria-label="Traitement">
-                    <option value="original">Original</option>
-                    <option value="grayscale">Niveaux de gris</option>
-                    <option value="threshold">Seuillage (binarisation)</option>
-                    <option value="blur">Flou gaussien</option>
-                    <option value="sobel">Contours (Sobel)</option>
-                </select>
-                <label class="slider" id="threshold-wrap">
-                    Seuil <input type="range" id="demo-threshold" min="0" max="255" value="128">
-                    <output id="threshold-value">128</output>
+                <label>Email
+                    <input name="email" type="email" required autocomplete="email">
                 </label>
-            </div>
-            <canvas id="demo-canvas" width="640" height="400"></canvas>
-        </section>
+                <label><span lang="en">Subject</span><span lang="fr">Sujet</span>
+                    <select name="topic">
+                        <option value="collaboration" data-i18n='{"text":["Collaboration","Collaboration"]}'>Collaboration</option>
+                        <option value="job" data-i18n='{"text":["Job / internship","Emploi / stage"]}'>Job / internship</option>
+                        <option value="question" data-i18n='{"text":["Question about a project","Question sur un projet"]}'>Question about a project</option>
+                        <option value="other" data-i18n='{"text":["Other","Autre"]}'>Other</option>
+                    </select>
+                </label>
+                <label>Message
+                    <textarea name="message" rows="5" required></textarea>
+                </label>
+                <input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+                <button class="btn" type="submit"><span lang="en">Send message</span><span lang="fr">Envoyer</span></button>
+                <p class="form-status" role="status"></p>
+            </form>
+        </div>
+    </section>
+</main>
 
-        <!-- CONTACT -->
-        <section id="contact" class="section">
-            <h2>Contact</h2>
-            <p>Une question, une collaboration ? N'hésite pas à me contacter.</p>
-            <div class="contact-links">
-                <a href="https://github.com/TON-PROFIL" class="btn">GitHub</a>
-                <a href="https://www.linkedin.com/in/TON-PROFIL" class="btn">LinkedIn</a>
-                <a href="mailto:TON-EMAIL" class="btn">Email</a>
-            </div>
-        </section>
-    </main>
+<footer class="site-footer">
+    <p>© 2026 Alexis · <span lang="en">Built with HTML, CSS & JavaScript</span><span lang="fr">Construit en HTML, CSS & JavaScript</span></p>
+</footer>
 
-    <footer>
-        <p>&copy; 2026 - Créé avec passion et HTML/CSS</p>
-    </footer>
-
-    <script src="script.js"></script>
+<script src="main.js"></script>
+<script src="script.js"></script>
 </body>
 </html>

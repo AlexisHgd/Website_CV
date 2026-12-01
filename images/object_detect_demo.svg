@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" font-family="monospace" font-size="13">
+  <rect width="640" height="400" fill="#d9e4ec"/>
+  <rect y="260" width="640" height="140" fill="#8a929a"/><path d="M0 330 H640" stroke="#fff" stroke-width="4" stroke-dasharray="30 20"/>
+  <rect x="40" y="90" width="120" height="170" fill="#b7c3cd"/><rect x="480" y="60" width="140" height="200" fill="#aab6c1"/>
+  <path d="M70 300 h170 v-40 l-30 -35 h-90 l-30 35z" fill="#2f6db5"/><circle cx="105" cy="305" r="18" fill="#222"/><circle cx="210" cy="305" r="18" fill="#222"/>
+  <circle cx="380" cy="190" r="16" fill="#e0b894"/><rect x="366" y="206" width="28" height="60" rx="8" fill="#c0504d"/><rect x="368" y="264" width="10" height="40" fill="#333"/><rect x="382" y="264" width="10" height="40" fill="#333"/>
+  <circle cx="470" cy="300" r="20" fill="none" stroke="#333" stroke-width="5"/><circle cx="540" cy="300" r="20" fill="none" stroke="#333" stroke-width="5"/><path d="M470 300 l25 -35 h30 l15 35 M495 265 l-8 -12" stroke="#333" stroke-width="5" fill="none"/>
+  <g fill="none" stroke-width="3"><rect x="60" y="215" width="190" height="112" stroke="#f28e2b"/><rect x="355" y="168" width="50" height="142" stroke="#e15759"/><rect x="440" y="245" width="130" height="80" stroke="#59a14f"/></g>
+  <g fill="#fff"><rect x="60" y="195" width="92" height="20" fill="#f28e2b"/><text x="65" y="210">car 0.94</text>
+  <rect x="355" y="148" width="116" height="20" fill="#e15759"/><text x="360" y="163">person 0.91</text>
+  <rect x="440" y="225" width="114" height="20" fill="#59a14f"/><text x="445" y="240">bicycle 0.88</text></g>
+  <rect x="540" y="372" width="94" height="22" rx="4" fill="#0008"/><text x="548" y="388" fill="#fff">placeholder</text>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" font-family="monospace" font-size="13">
+  <defs><pattern id="h" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="8" fill="#e15759"/></pattern></defs>
+  <rect width="640" height="400" fill="#6d8b4f"/>
+  <g stroke="#f4f1e1" stroke-width="3">
+    <path d="M0 0 H250 L230 170 H0Z" fill="#a7c26b"/><path d="M250 0 H470 L455 150 L230 170Z" fill="#d9c27a"/>
+    <path d="M470 0 H640 V190 L455 150Z" fill="#8fb35c"/><path d="M0 170 H230 L215 400 H0Z" fill="#c9b26a"/>
+    <path d="M230 170 L455 150 L470 400 H215Z" fill="#b5cf7a"/><path d="M455 150 L640 190 V400 H470Z" fill="#9ab866"/>
+  </g>
+  <path d="M60 230 q40 -30 90 5 q30 40 -20 70 q-60 20 -80 -25z" fill="url(#h)" stroke="#e15759" stroke-width="2"/>
+  <path d="M300 40 q60 -10 90 30 q-10 50 -70 45 q-40 -30 -20 -75z" fill="url(#h)" stroke="#e15759" stroke-width="2"/>
+  <path d="M470 250 Q560 220 640 260 V400 H480Z" fill="#4f7cac" fill-opacity=".75" stroke="#2e5c8a" stroke-width="2"/>
+  <g fill="#fff"><rect x="10" y="10" width="150" height="22" rx="4" fill="#0009"/><text x="18" y="26">■ boar damage 12%</text>
+  <rect x="10" y="36" width="122" height="22" rx="4" fill="#0009"/><text x="18" y="52">■ flooded 8%</text>
+  <rect x="540" y="10" width="94" height="22" rx="4" fill="#0009"/><text x="548" y="26">placeholder</text></g>
+</svg>

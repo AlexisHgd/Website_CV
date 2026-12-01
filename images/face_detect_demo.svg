@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" font-family="monospace">
+  <rect width="640" height="400" fill="#2b3440"/>
+  <path d="M0 400 V330 Q320 250 640 330 V400Z" fill="#3c4756"/>
+  <ellipse cx="320" cy="190" rx="92" ry="118" fill="#e0b894"/>
+  <path d="M228 170 Q230 70 320 68 Q410 70 412 170 Q400 110 320 105 Q240 110 228 170Z" fill="#4a3426"/>
+  <ellipse cx="285" cy="185" rx="11" ry="7" fill="#2b2b2b"/><ellipse cx="355" cy="185" rx="11" ry="7" fill="#2b2b2b"/>
+  <path d="M320 195 v35 h-10" stroke="#b58c6c" stroke-width="3" fill="none"/><path d="M290 255 Q320 272 350 255" stroke="#a0524a" stroke-width="4" fill="none"/>
+  <rect x="215" y="60" width="210" height="260" fill="none" stroke="#22d3ee" stroke-width="3"/>
+  <g fill="#22d3ee"><circle cx="285" cy="185" r="4"/><circle cx="355" cy="185" r="4"/><circle cx="320" cy="225" r="4"/><circle cx="295" cy="258" r="4"/><circle cx="345" cy="258" r="4"/></g>
+  <rect x="215" y="34" width="150" height="24" fill="#22d3ee"/><text x="223" y="51" font-size="14" fill="#04222a">match 0.97 ✓</text>
+  <g font-size="12" fill="#93a1b3"><text x="460" y="120">embedding f(x)</text><text x="460" y="140">[0.12, -0.48,</text><text x="460" y="158"> 0.31, 0.07,</text><text x="460" y="176"> …  ] ∈ ℝ¹²⁸</text></g>
+  <rect x="540" y="372" width="94" height="22" rx="4" fill="#0008"/><text x="548" y="388" font-size="13" fill="#fff">placeholder</text>
+</svg>

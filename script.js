@@ -11,10 +11,13 @@ const ctx = canvas.getContext('2d', { willReadFrequently: true });
 let original = null; // ImageData de l'image source
 
 function drawPlaceholder() {
+    if (original) return;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.fillStyle = '#888';
     ctx.font = '18px sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText('Choisis une image pour commencer', canvas.width / 2, canvas.height / 2);
+    const fr = document.documentElement.lang === 'fr';
+    ctx.fillText(fr ? 'Choisissez une image pour commencer' : 'Choose an image to start', canvas.width / 2, canvas.height / 2);
 }
 
 function toGray(data) {
@@ -120,5 +123,6 @@ thresholdInput.addEventListener('input', () => {
     applyFilter();
 });
 
+document.addEventListener('langchange', drawPlaceholder);
 drawPlaceholder();
 applyFilter();

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" font-family="monospace">
+  <defs><clipPath id="l"><rect width="320" height="400"/></clipPath><clipPath id="r"><rect x="320" width="320" height="400"/></clipPath></defs>
+  <g clip-path="url(#l)">
+    <rect width="640" height="400" fill="#bfe3f2"/>
+    <circle cx="90" cy="80" r="34" fill="#fbe7a1"/>
+    <path d="M0 230 Q160 190 320 220 T640 210 V400 H0Z" fill="#7fb069"/>
+    <path d="M0 300 Q200 260 640 300 V400 H0Z" fill="#c9a36b"/>
+    <rect x="200" y="150" width="14" height="90" fill="#6b4f35"/><circle cx="207" cy="140" r="42" fill="#3f7d3a"/>
+    <path d="M40 300 h70 v-26 l22 -22 h50 l22 22 v26 h22 v28 h-186z" fill="#d64545"/><circle cx="75" cy="330" r="16" fill="#222"/><circle cx="185" cy="330" r="16" fill="#222"/>
+  </g>
+  <g clip-path="url(#r)">
+    <rect width="640" height="400" fill="#4f7cac"/>
+    <path d="M0 230 Q160 190 320 220 T640 210 V400 H0Z" fill="#59a14f"/>
+    <path d="M0 300 Q200 260 640 300 V400 H0Z" fill="#e8a33d"/>
+    <path d="M370 300 h70 v-26 l22 -22 h50 l22 22 v26 h22 v28 h-186z" fill="#e15759"/><circle cx="405" cy="330" r="16" fill="#e15759"/><circle cx="515" cy="330" r="16" fill="#e15759"/>
+    <rect x="530" y="150" width="14" height="90" fill="#1f5f1a"/><circle cx="537" cy="140" r="42" fill="#1f5f1a"/>
+  </g>
+  <line x1="320" y1="0" x2="320" y2="400" stroke="#fff" stroke-width="3"/>
+  <g font-size="13" fill="#fff"><rect x="10" y="10" width="64" height="22" rx="4" fill="#0008"/><text x="18" y="26">image</text>
+  <rect x="330" y="10" width="54" height="22" rx="4" fill="#0008"/><text x="338" y="26">mask</text>
+  <rect x="540" y="372" width="94" height="22" rx="4" fill="#0008"/><text x="548" y="388">placeholder</text></g>
+</svg>
