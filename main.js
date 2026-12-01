@@ -1,4 +1,4 @@
-// Langue (EN/FR), menu mobile, aperçu des designs, sommaire actif et formulaire de contact.
+// Langue (EN/FR), menu mobile, sommaire actif et formulaire de contact.
 const root = document.documentElement;
 const store = {
     get: k => { try { return localStorage.getItem(k); } catch { return null; } },
@@ -36,19 +36,6 @@ if (toggle && links) {
     links.addEventListener('click', e => {
         if (e.target.closest('a')) { links.classList.remove('open'); toggle.setAttribute('aria-expanded', false); }
     });
-}
-
-/* ---------- Aperçu des designs (temporaire : ?design=lab|paper|field) ---------- */
-const designParam = new URLSearchParams(location.search).get('design');
-if (designParam) store.set('design', designParam);
-if (store.get('design')) {
-    const picker = document.createElement('label');
-    picker.className = 'design-picker';
-    picker.innerHTML = 'Design <select><option>lab</option><option>paper</option><option>field</option></select>';
-    const sel = picker.querySelector('select');
-    sel.value = root.dataset.design;
-    sel.addEventListener('change', () => { root.dataset.design = sel.value; store.set('design', sel.value); });
-    document.body.append(picker);
 }
 
 /* ---------- Sommaire : surligne la section visible ---------- */
