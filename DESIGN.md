@@ -1,39 +1,39 @@
 ---
 version: alpha
-name: alexis.vision — Lab
-description: Portfolio de recherche en vision par ordinateur. Direction par défaut « Lab » ; variantes « paper » et « field » dans style.css.
+name: alexis.vision — Field
+description: Portfolio de recherche en vision par ordinateur, ancré dans l'agriculture et l'environnement.
 colors:
   light:
-    background: "#f6f8fb"
+    background: "#f4f6f0"
     surface: "#ffffff"
-    surface-2: "#eef2f7"
-    text: "#0f172a"
-    muted: "#526075"
-    border: "#dbe2ec"
-    accent: "#0e7490"
-    accent-strong: "#0b5d74"
+    surface-2: "#e9eee2"
+    text: "#1d2a1f"
+    muted: "#5b6b5d"
+    border: "#d9e0d2"
+    accent: "#3f7d3a"
+    accent-strong: "#2f6230"
     on-accent: "#ffffff"
-    accent-soft: "#e0f2f7"
+    accent-soft: "#e3eedb"
   dark:
-    background: "#0b0f14"
-    surface: "#121821"
-    surface-2: "#18202b"
-    text: "#e6edf5"
-    muted: "#93a1b3"
-    border: "#233041"
-    accent: "#22d3ee"
-    accent-strong: "#67e8f9"
-    on-accent: "#04222a"
-    accent-soft: "#0f2a33"
+    background: "#111611"
+    surface: "#1a211a"
+    surface-2: "#222b22"
+    text: "#e4ebe0"
+    muted: "#9fae9c"
+    border: "#2c372b"
+    accent: "#8cc97f"
+    accent-strong: "#b2e0a7"
+    on-accent: "#0f1a0e"
+    accent-soft: "#233322"
 typography:
   display:
-    fontFamily: Inter
+    fontFamily: Space Grotesk
     fontSize: 3.4rem
     fontWeight: 700
-    letterSpacing: -0.025em
+    letterSpacing: -0.02em
     lineHeight: 1.2
   h2:
-    fontFamily: Inter
+    fontFamily: Space Grotesk
     fontSize: 2rem
     fontWeight: 700
   body-md:
@@ -49,7 +49,7 @@ typography:
     fontWeight: 500
 rounded:
   sm: 4px
-  md: 10px
+  md: 16px
   pill: 999px
 spacing:
   gutter: 16px
@@ -72,18 +72,18 @@ components:
 
 ## Overview
 
-Un carnet de laboratoire moderne : sobre, précis, orienté lecture longue. Le contenu (mathématiques, code, schémas) est la vedette ; l'interface s'efface. Sombre et clair sont tous deux de première classe (`prefers-color-scheme`).
+Un carnet de terrain moderne : naturel, lumineux, orienté lecture longue. Les verts évoquent les parcelles agricoles, fil rouge des projets (AgriVision). Le contenu (mathématiques, code, schémas) est la vedette ; l'interface s'efface. Sombre et clair sont tous deux de première classe (`prefers-color-scheme`).
 
 ## Colors
 
-- **Accent cyan** : seule couleur d'interaction (liens, boutons, éléments actifs, `em` du titre). Jamais décoratif en aplat large.
-- **Neutres froids** (slate) pour le texte et les bordures ; `muted` pour les textes secondaires.
+- **Accent vert** : seule couleur d'interaction (liens, boutons, éléments actifs, `em` du titre). Jamais décoratif en aplat large.
+- **Neutres verdâtres** pour le texte et les bordures ; `muted` pour les textes secondaires.
 - **accent-soft** uniquement pour les chips, badges et encadrés (`.callout`).
 - Toujours passer par les variables CSS (`var(--accent)`) ; aucune couleur codée en dur dans les composants.
 
 ## Typography
 
-- Inter pour tout le texte ; JetBrains Mono pour les étiquettes techniques (eyebrow, chips, numéros d'étape) et le code.
+- Space Grotesk pour les titres, Inter pour le texte courant ; JetBrains Mono pour les étiquettes techniques (eyebrow, chips, numéros d'étape) et le code.
 - Titres resserrés (`letter-spacing` négatif), tailles fluides avec `clamp()`.
 - Formules : KaTeX (`\( … \)` en ligne, `\[ … \]` en bloc), auto-hébergé dans `vendor/katex`.
 
@@ -100,7 +100,7 @@ Bordures 1px plutôt qu'ombres. Une seule ombre portée forte, sur le visuel du 
 
 ## Shapes
 
-Rayon 10px pour cartes, boutons et champs ; pilule pour chips, badges et sélecteur de langue.
+Rayon 16px pour cartes, boutons et champs ; pilule pour chips, badges et sélecteur de langue.
 
 ## Components
 
@@ -113,5 +113,5 @@ Rayon 10px pour cartes, boutons et champs ; pilule pour chips, badges et sélect
 
 - Do : texte bilingue via `<span lang="en">…</span><span lang="fr">…</span>` ; attributs via `data-i18n`.
 - Do : images avec `alt`, focus visible, contraste AA dans les deux thèmes.
-- Don't : ajouter une nouvelle couleur d'accent, une police ou une dépendance externe sans mettre à jour ce fichier.
+- Don't : réintroduire d'autres directions (lab, paper) ou une nouvelle couleur d'accent, une police ou une dépendance externe sans mettre à jour ce fichier.
 - Don't : charger des ressources depuis un CDN (polices et libs sont auto-hébergées dans `vendor/`).

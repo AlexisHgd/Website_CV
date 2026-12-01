@@ -6,7 +6,7 @@ Design : lire `DESIGN.md` avant toute modification visuelle.
 ## Fichiers
 - `index.html` : hero, `#about`, `#learn`, `#projects`, `#agrivision` (lien futur site), `#demo`, `#contact`
 - `computer-vision.html` : article long (intuition → maths → code PyTorch), formules KaTeX
-- `style.css` : tokens par design (`[data-design="lab|paper|field"]`, clair + sombre), puis composants
+- `style.css` : tokens du design « Field » sur `:root` (clair + sombre), puis composants
 - `main.js` : langue EN/FR, menu mobile, sommaire actif, formulaire de contact
 - `script.js` : démo canvas (niveaux de gris, flou gaussien, Sobel, seuil)
 - `images/` : illustrations SVG (provisoires, marquées « placeholder »)
