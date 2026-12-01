@@ -1,6 +1,6 @@
 ---
 name: web-qa
-description: Vérifie le site (captures mobile/tablette/desktop, scroll horizontal, images sans alt, liens internes cassés, erreurs console, contraste du thème sombre). Utiliser après une modification visuelle ou avant un commit/déploiement, ou quand l'utilisateur demande de tester/vérifier le site.
+description: Vérifie le site, pages index et computer-vision (captures mobile/tablette/desktop, scroll horizontal, images sans alt, liens internes cassés, erreurs console, équilibre des traductions EN/FR). Utiliser après une modification visuelle ou avant un commit/déploiement, ou quand l'utilisateur demande de tester/vérifier le site.
 ---
 
 # web-qa

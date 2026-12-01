@@ -17,20 +17,23 @@ const server = http.createServer((req, res) => {
   fs.createReadStream(p).pipe(res);
 });
 
+const pages = ['index.html', 'computer-vision.html'];
 const viewports = [['mobile', 375, 812], ['tablet', 768, 1024], ['desktop', 1280, 800]];
 
 server.listen(0, async () => {
   const url = `http://localhost:${server.address().port}/`;
   const browser = await chromium.launch();
   const issues = [];
-  for (const scheme of ['light', 'dark']) {
-    for (const [name, width, height] of viewports) {
+  for (const pg of pages) for (const scheme of ['light', 'dark']) {
+    for (const [vp, width, height] of viewports) {
+      const name = `${pg.replace('.html', '')}/${vp}`;
       const page = await browser.newPage({ viewport: { width, height }, colorScheme: scheme });
       // Erreurs réseau/JS : identiques sur chaque viewport, on ne les note qu'une fois.
       page.on('console', m => m.type() === 'error' && !m.text().startsWith('Failed to load resource') && issues.push(`console : ${m.text()}`));
       page.on('pageerror', e => issues.push(`JS : ${e.message}`));
       page.on('response', r => r.status() >= 400 && issues.push(`${r.status()} ${r.url().replace(url, '/')}`));
-      await page.goto(url, { waitUntil: 'networkidle' });
+      await page.goto(url + pg, { waitUntil: 'load' });
+      await page.waitForTimeout(300);
       const r = await page.evaluate(() => {
         const out = {};
         out.overflow = document.documentElement.scrollWidth > innerWidth;
@@ -43,17 +46,20 @@ server.listen(0, async () => {
         out.emptyLinks = [...document.querySelectorAll('a, button')]
           .filter(e => !e.textContent.trim() && !e.getAttribute('aria-label')).length;
         out.h1 = document.querySelectorAll('h1').length;
+        const count = l => document.querySelectorAll(`body [lang="${l}"]`).length;
+        out.langEn = count('en'); out.langFr = count('fr');
         return out;
       });
       const tag = `[${name}/${scheme}]`;
       if (r.overflow) issues.push(`${tag} scroll horizontal (éléments : ${r.wide.join(', ')})`);
-      if (scheme === 'light' && name === 'desktop') {
-        r.noAlt.forEach(s => issues.push(`image sans alt : ${s}`));
-        r.badAnchors.forEach(h => issues.push(`ancre cassée : ${h}`));
-        if (r.emptyLinks) issues.push(`${r.emptyLinks} lien(s)/bouton(s) sans texte ni aria-label`);
-        if (r.h1 !== 1) issues.push(`${r.h1} balise(s) h1 (attendu : 1)`);
+      if (scheme === 'light' && vp === 'desktop') {
+        if (r.langEn !== r.langFr) issues.push(`${pg} : ${r.langEn} blocs EN vs ${r.langFr} blocs FR (traduction manquante ?)`);
+        r.noAlt.forEach(s => issues.push(`${pg} : image sans alt : ${s}`));
+        r.badAnchors.forEach(h => issues.push(`${pg} : ancre cassée : ${h}`));
+        if (r.emptyLinks) issues.push(`${pg} : ${r.emptyLinks} lien(s)/bouton(s) sans texte ni aria-label`);
+        if (r.h1 !== 1) issues.push(`${pg} : ${r.h1} balise(s) h1 (attendu : 1)`);
       }
-      await page.screenshot({ path: path.join(outDir, `${name}-${scheme}.png`), fullPage: true });
+      await page.screenshot({ path: path.join(outDir, `${name.replace('/', '-')}-${scheme}.png`), fullPage: true });
       await page.close();
     }
   }

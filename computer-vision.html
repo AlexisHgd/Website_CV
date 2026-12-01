@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" data-design="lab"
+      data-title-en="Computer Vision, from intuition to code — Alexis"
+      data-title-fr="La vision par ordinateur, de l'intuition au code — Alexis">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="An in-depth guide to computer vision: intuition, convolution maths, downsampling, upsampling, the U-Net architecture and its PyTorch implementation.">
+    <title>Computer Vision, from intuition to code — Alexis</title>
+    <script>try{var q=new URLSearchParams(location.search),r=document.documentElement,l=q.get('lang')||localStorage.getItem('lang'),d=q.get('design')||localStorage.getItem('design');if(l==='fr'||l==='en'){r.lang=l;r.dataset.lang=l}if(d)r.dataset.design=d}catch(e){}</script>
+    <link rel="stylesheet" href="vendor/katex/katex.min.css">
+    <script defer src="vendor/katex/katex.min.js"></script>
+    <script defer src="vendor/katex/auto-render.min.js" onload="renderMathInElement(document.querySelector('.prose'))"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip-link" href="#main"><span lang="en">Skip to content</span><span lang="fr">Aller au contenu</span></a>
+
+<header class="site-header">
+    <nav class="nav" aria-label="Main">
+        <a href="index.html" class="logo">alexis<span>.vision</span></a>
+        <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links">
+            <span class="sr-only">Menu</span>
+            <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <ul class="nav-links" id="nav-links">
+            <li><a href="index.html#about"><span lang="en">About</span><span lang="fr">À propos</span></a></li>
+            <li><a href="computer-vision.html" aria-current="page"><span lang="en">Learn CV</span><span lang="fr">Comprendre la CV</span></a></li>
+            <li><a href="index.html#projects"><span lang="en">Projects</span><span lang="fr">Projets</span></a></li>
+            <li><a href="index.html#demo"><span lang="en">Demo</span><span lang="fr">Démo</span></a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+        <div class="lang-switch" role="group" aria-label="Language / Langue">
+            <button data-set-lang="en" aria-pressed="true">EN</button>
+            <button data-set-lang="fr" aria-pressed="false">FR</button>
+        </div>
+    </nav>
+</header>
+
+<div class="article-layout">
+    <nav class="toc" aria-label="Table of contents">
+        <p><span lang="en">Contents</span><span lang="fr">Sommaire</span></p>
+        <ol>
+            <li><a class="part" href="#intro">I. <span lang="en">Intuition</span><span lang="fr">Intuition</span></a></li>
+            <li><a href="#tasks"><span lang="en">The core tasks</span><span lang="fr">Les grandes tâches</span></a></li>
+            <li><a href="#history"><span lang="en">From filters to deep learning</span><span lang="fr">Des filtres au deep learning</span></a></li>
+            <li><a class="part" href="#maths">II. <span lang="en">Mathematics</span><span lang="fr">Mathématiques</span></a></li>
+            <li><a href="#convolution">Convolution</a></li>
+            <li><a href="#pooling"><span lang="en">Downsampling</span><span lang="fr">Sous-échantillonnage</span></a></li>
+            <li><a href="#upsampling"><span lang="en">Upsampling</span><span lang="fr">Sur-échantillonnage</span></a></li>
+            <li><a href="#unet">U-Net</a></li>
+            <li><a href="#loss"><span lang="en">Loss functions</span><span lang="fr">Fonctions de perte</span></a></li>
+            <li><a class="part" href="#code">III. Code</a></li>
+            <li><a href="#unet-code"><span lang="en">U-Net in PyTorch</span><span lang="fr">U-Net en PyTorch</span></a></li>
+            <li><a href="#training"><span lang="en">Training</span><span lang="fr">Entraînement</span></a></li>
+            <li><a href="#web"><span lang="en">In the browser</span><span lang="fr">Dans le navigateur</span></a></li>
+            <li><a class="part" href="#next"><span lang="en">What's next</span><span lang="fr">Et ensuite</span></a></li>
+        </ol>
+    </nav>
+
+    <article class="prose" id="main">
+        <h1><span lang="en">Computer vision, from intuition to code</span><span lang="fr">La vision par ordinateur, de l'intuition au code</span></h1>
+        <p class="lead">
+            <span lang="en">How does a machine turn a grid of numbers into “a field, a tree, a damaged crop”? This guide starts with the big picture, moves to the mathematics behind convolutional networks, and ends with a complete U-Net in PyTorch.</span>
+            <span lang="fr">Comment une machine transforme-t-elle une grille de nombres en « un champ, un arbre, une culture endommagée » ? Ce guide part de la vue d'ensemble, passe par les mathématiques des réseaux convolutifs et se termine par un U-Net complet en PyTorch.</span>
+        </p>
+
+        <!-- ===================== PART I ===================== -->
+        <h2 id="intro"><span class="part-label"><span lang="en">Part I</span><span lang="fr">Partie I</span></span><span lang="en">What is computer vision?</span><span lang="fr">Qu'est-ce que la vision par ordinateur ?</span></h2>
+        <p lang="en">Computer vision is the field of artificial intelligence that enables computers to extract meaning from images and videos. Where humans see objects, a computer only receives an array of numbers: the brightness of each pixel. The whole challenge is to go from those raw numbers to high-level concepts — and to do it robustly despite changes in lighting, viewpoint, scale or occlusion.</p>
+        <p lang="fr">La vision par ordinateur est le domaine de l'intelligence artificielle qui permet aux ordinateurs d'extraire du sens des images et des vidéos. Là où l'humain voit des objets, l'ordinateur ne reçoit qu'un tableau de nombres : la luminosité de chaque pixel. Tout l'enjeu est de passer de ces nombres bruts à des concepts de haut niveau — et ce, de façon robuste malgré les variations d'éclairage, de point de vue, d'échelle ou les occultations.</p>
+        <p lang="en">It is everywhere: medical imaging, autonomous vehicles, quality control in factories, face unlock on phones, and — the focus of my future work — agriculture, where aerial images can reveal crop health and damage at the scale of an entire region.</p>
+        <p lang="fr">Elle est partout : imagerie médicale, véhicules autonomes, contrôle qualité industriel, déverrouillage facial des téléphones et — le cœur de mes futurs travaux — l'agriculture, où les images aériennes révèlent l'état des cultures et les dégâts à l'échelle d'une région entière.</p>
+
+        <h3 id="tasks"><span lang="en">The core tasks</span><span lang="fr">Les grandes tâches</span></h3>
+        <table>
+            <thead><tr><th><span lang="en">Task</span><span lang="fr">Tâche</span></th><th><span lang="en">Question answered</span><span lang="fr">Question posée</span></th><th><span lang="en">Output</span><span lang="fr">Sortie</span></th></tr></thead>
+            <tbody>
+                <tr><td>Classification</td><td><span lang="en">What is in the image?</span><span lang="fr">Que contient l'image ?</span></td><td><span lang="en">One label</span><span lang="fr">Une étiquette</span></td></tr>
+                <tr><td><span lang="en">Detection</span><span lang="fr">Détection</span></td><td><span lang="en">What, and where?</span><span lang="fr">Quoi, et où ?</span></td><td><span lang="en">Boxes + labels</span><span lang="fr">Boîtes + étiquettes</span></td></tr>
+                <tr><td><span lang="en">Semantic segmentation</span><span lang="fr">Segmentation sémantique</span></td><td><span lang="en">Which class is each pixel?</span><span lang="fr">Quelle classe pour chaque pixel ?</span></td><td><span lang="en">A mask</span><span lang="fr">Un masque</span></td></tr>
+                <tr><td><span lang="en">Instance segmentation</span><span lang="fr">Segmentation d'instances</span></td><td><span lang="en">Which object is each pixel?</span><span lang="fr">À quel objet appartient chaque pixel ?</span></td><td><span lang="en">One mask per object</span><span lang="fr">Un masque par objet</span></td></tr>
+                <tr><td><span lang="en">Face recognition</span><span lang="fr">Reconnaissance faciale</span></td><td><span lang="en">Who is this?</span><span lang="fr">Qui est-ce ?</span></td><td><span lang="en">An identity vector</span><span lang="fr">Un vecteur d'identité</span></td></tr>
+            </tbody>
+        </table>
+        <figure>
+            <img src="images/segmentation_demo.svg" alt="An image and its semantic segmentation mask (placeholder)" width="640" height="400" loading="lazy">
+            <figcaption><span lang="en">Semantic segmentation assigns a class to every pixel: sky, vegetation, soil, vehicle.</span><span lang="fr">La segmentation sémantique attribue une classe à chaque pixel : ciel, végétation, sol, véhicule.</span></figcaption>
+        </figure>
+
+        <h3 id="history"><span lang="en">From hand-crafted filters to deep learning</span><span lang="fr">Des filtres conçus à la main au deep learning</span></h3>
+        <p lang="en">For decades, engineers designed features by hand: edge detectors such as Sobel, corner detectors, histograms of gradients (HOG), SIFT descriptors… These were then fed to a classifier. It worked, but each new problem required new expert features.</p>
+        <p lang="fr">Pendant des décennies, les ingénieurs ont conçu des caractéristiques à la main : détecteurs de contours comme Sobel, détecteurs de coins, histogrammes de gradients (HOG), descripteurs SIFT… que l'on donnait ensuite à un classifieur. Cela fonctionnait, mais chaque nouveau problème exigeait de nouvelles caractéristiques d'expert.</p>
+        <p lang="en">In 2012, AlexNet, a convolutional neural network (CNN) trained on GPUs, won the ImageNet competition by a wide margin. The key idea: instead of designing filters, <strong>learn them from data</strong>. Early layers learn edges and textures, deeper layers learn parts and objects. You can try the hand-crafted filters in the <a href="index.html#demo">interactive demo</a> — a CNN learns thousands of such filters on its own.</p>
+        <p lang="fr">En 2012, AlexNet, un réseau de neurones convolutif (CNN) entraîné sur GPU, remporte la compétition ImageNet avec une large avance. L'idée clé : au lieu de concevoir les filtres, <strong>les apprendre à partir des données</strong>. Les premières couches apprennent des contours et des textures, les suivantes des parties d'objets puis des objets. Vous pouvez tester les filtres « à la main » dans la <a href="index.html#demo">démo interactive</a> — un CNN apprend seul des milliers de filtres de ce type.</p>
+
+        <!-- ===================== PART II ===================== -->
+        <h2 id="maths"><span class="part-label"><span lang="en">Part II</span><span lang="fr">Partie II</span></span><span lang="en">The mathematics</span><span lang="fr">Les mathématiques</span></h2>
+        <p lang="en">An image is a tensor \(X \in \mathbb{R}^{C \times H \times W}\): \(C\) channels (3 for RGB), \(H\) rows and \(W\) columns. Pixel values, originally integers in \([0, 255]\), are usually normalised per channel:</p>
+        <p lang="fr">Une image est un tenseur \(X \in \mathbb{R}^{C \times H \times W}\) : \(C\) canaux (3 pour RVB), \(H\) lignes et \(W\) colonnes. Les valeurs des pixels, initialement des entiers dans \([0, 255]\), sont en général normalisées par canal :</p>
+        \[ \hat{X}_c = \frac{X_c / 255 - \mu_c}{\sigma_c} \]
+
+        <h3 id="convolution">Convolution</h3>
+        <p lang="en">A convolution slides a small matrix of weights, the <em>kernel</em> \(K\), over the image. At each position it computes a weighted sum of the neighbourhood. In deep learning (technically a cross-correlation):</p>
+        <p lang="fr">Une convolution fait glisser une petite matrice de poids, le <em>noyau</em> \(K\), sur l'image. À chaque position, elle calcule une somme pondérée du voisinage. En deep learning (techniquement une corrélation croisée) :</p>
+        \[ (X * K)[i, j] = \sum_{m=0}^{k-1} \sum_{n=0}^{k-1} X[i+m,\, j+n]\; K[m, n] \]
+        <p lang="en">Example: the Sobel kernel \(K_x\) responds to vertical edges. Applied to a patch where the right side is brighter, it gives a strong response:</p>
+        <p lang="fr">Exemple : le noyau de Sobel \(K_x\) réagit aux contours verticaux. Appliqué à une zone dont la partie droite est plus claire, il donne une forte réponse :</p>
+        \[ \underbrace{\begin{pmatrix} 10 & 10 & 10 \\ 10 & 50 & 90 \\ 10 & 90 & 90 \end{pmatrix}}_{\text{patch}} \odot \underbrace{\begin{pmatrix} -1 & 0 & 1 \\ -2 & 0 & 2 \\ -1 & 0 & 1 \end{pmatrix}}_{K_x} \;\xrightarrow{\;\Sigma\;}\; 0 + 160 + 80 = 240 \]
+        <p lang="en">A convolutional layer generalises this to many input and output channels. Each of the \(C_{out}\) filters sees all \(C_{in}\) channels and has its own bias \(b\):</p>
+        <p lang="fr">Une couche convolutive généralise ce calcul à plusieurs canaux d'entrée et de sortie. Chacun des \(C_{out}\) filtres voit les \(C_{in}\) canaux et possède son propre biais \(b\) :</p>
+        \[ Y[o, i, j] = b_o + \sum_{c=1}^{C_{in}} \sum_{m,n} X[c,\, i+m,\, j+n]\; W[o, c, m, n] \]
+        <p lang="en">So a layer has \(C_{out} \cdot C_{in} \cdot k^2 + C_{out}\) parameters — for instance \(128 \cdot 64 \cdot 9 + 128 = 73\,856\) for a 3×3 convolution from 64 to 128 channels. With padding \(p\) and stride \(s\), the output size is:</p>
+        <p lang="fr">Une couche compte donc \(C_{out} \cdot C_{in} \cdot k^2 + C_{out}\) paramètres — par exemple \(128 \cdot 64 \cdot 9 + 128 = 73\,856\) pour une convolution 3×3 de 64 vers 128 canaux. Avec un rembourrage (padding) \(p\) et un pas (stride) \(s\), la taille de sortie vaut :</p>
+        \[ H_{out} = \left\lfloor \frac{H_{in} + 2p - k}{s} \right\rfloor + 1 \]
+        <p lang="en">With \(k=3, p=0, s=1\), a 572-pixel image becomes 570 pixels — exactly what happens in the original U-Net. With \(p=1\), the size is preserved. Each convolution is followed by a non-linearity, usually \(\mathrm{ReLU}(x) = \max(0, x)\); without it, stacking layers would collapse into a single linear operation.</p>
+        <p lang="fr">Avec \(k=3, p=0, s=1\), une image de 572 pixels en donne 570 — exactement ce qui se passe dans le U-Net original. Avec \(p=1\), la taille est conservée. Chaque convolution est suivie d'une non-linéarité, en général \(\mathrm{ReLU}(x) = \max(0, x)\) ; sans elle, empiler des couches reviendrait à une seule opération linéaire.</p>
+
+        <h3 id="pooling"><span lang="en">Downsampling</span><span lang="fr">Sous-échantillonnage (downsampling)</span></h3>
+        <p lang="en">Max pooling 2×2 with stride 2 keeps the largest value of each 2×2 block, halving height and width:</p>
+        <p lang="fr">Le max pooling 2×2 de pas 2 garde la valeur maximale de chaque bloc 2×2, ce qui divise la hauteur et la largeur par deux :</p>
+        \[ Y[i, j] = \max_{0 \le m, n \le 1} X[2i+m,\, 2j+n] \]
+        <p lang="en">Why shrink the image? Each downsampling step widens the <em>receptive field</em>: a 3×3 kernel applied after two poolings covers a 12×12 region of the original image. The network thereby trades spatial precision (<em>where</em>) for context (<em>what</em>). It also cuts computation by 4 at each step, which allows doubling the number of channels.</p>
+        <p lang="fr">Pourquoi réduire l'image ? Chaque sous-échantillonnage élargit le <em>champ récepteur</em> : un noyau 3×3 appliqué après deux poolings couvre une région de 12×12 de l'image d'origine. Le réseau échange ainsi de la précision spatiale (<em>où</em>) contre du contexte (<em>quoi</em>). Le calcul est aussi divisé par 4 à chaque étape, ce qui permet de doubler le nombre de canaux.</p>
+
+        <h3 id="upsampling"><span lang="en">Upsampling</span><span lang="fr">Sur-échantillonnage (upsampling)</span></h3>
+        <p lang="en">Segmentation needs an output at full resolution, so the network must enlarge its feature maps again. Simple interpolation (nearest, bilinear) has no parameters. The <strong>transposed convolution</strong> learns how to upsample: each input value “spreads” a weighted copy of the kernel onto the output.</p>
+        <p lang="fr">La segmentation exige une sortie en pleine résolution : le réseau doit donc agrandir à nouveau ses cartes de caractéristiques. L'interpolation simple (plus proche voisin, bilinéaire) n'a pas de paramètres. La <strong>convolution transposée</strong> apprend à sur-échantillonner : chaque valeur d'entrée « dépose » une copie pondérée du noyau sur la sortie.</p>
+        \[ Y[s\,i + m,\; s\,j + n] \mathrel{+}= X[i, j]\; K[m, n] \qquad H_{out} = (H_{in} - 1)\,s - 2p + k \]
+        <p lang="en">With \(k = 2, s = 2, p = 0\): \(H_{out} = 2H_{in}\) — the exact inverse of the 2×2 pooling.</p>
+        <p lang="fr">Avec \(k = 2, s = 2, p = 0\) : \(H_{out} = 2H_{in}\) — l'inverse exact du pooling 2×2.</p>
+
+        <h3 id="unet">U-Net</h3>
+        <p lang="en">U-Net (Ronneberger et al., 2015) was designed for biomedical segmentation with few training images. It has three parts:</p>
+        <p lang="fr">U-Net (Ronneberger et al., 2015) a été conçu pour la segmentation biomédicale avec peu d'images d'entraînement. Il comporte trois parties :</p>
+        <ul lang="en">
+            <li><strong>Encoder</strong> (contracting path): blocks of two 3×3 convolutions + ReLU, then 2×2 max pooling. Channels double at each level: 64 → 128 → 256 → 512.</li>
+            <li><strong>Bottleneck</strong>: 1024 channels at 1/16 of the resolution — maximum context, minimum spatial detail.</li>
+            <li><strong>Decoder</strong> (expanding path): 2×2 transposed convolution, <em>concatenation with the encoder feature map of the same level</em>, then two 3×3 convolutions. A final 1×1 convolution maps the 64 channels to one score per class.</li>
+        </ul>
+        <ul lang="fr">
+            <li><strong>Encodeur</strong> (chemin contractant) : blocs de deux convolutions 3×3 + ReLU, puis un max pooling 2×2. Le nombre de canaux double à chaque niveau : 64 → 128 → 256 → 512.</li>
+            <li><strong>Goulot</strong> (bottleneck) : 1024 canaux à 1/16 de la résolution — contexte maximal, détail spatial minimal.</li>
+            <li><strong>Décodeur</strong> (chemin expansif) : convolution transposée 2×2, <em>concaténation avec la carte de l'encodeur du même niveau</em>, puis deux convolutions 3×3. Une convolution 1×1 finale transforme les 64 canaux en un score par classe.</li>
+        </ul>
+        <figure>
+            <svg class="diagram" viewBox="0 0 760 370" role="img" aria-label="U-Net architecture diagram">
+                <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#888"/></marker></defs>
+                <!-- skips -->
+                <path class="skip" d="M76 55H644M132 138H588M188 207H532M244 267H476"/>
+                <!-- encoder -->
+                <rect class="blk" x="60" y="20" width="16" height="70"/><rect class="blk" x="110" y="110" width="22" height="56"/>
+                <rect class="blk" x="160" y="185" width="28" height="44"/><rect class="blk" x="210" y="250" width="34" height="34"/>
+                <!-- bottleneck -->
+                <rect class="blk" x="340" y="300" width="40" height="26"/>
+                <!-- decoder -->
+                <rect class="blk" x="476" y="250" width="34" height="34"/><rect class="blk" x="532" y="185" width="28" height="44"/>
+                <rect class="blk" x="588" y="110" width="22" height="56"/><rect class="blk" x="644" y="20" width="16" height="70"/>
+                <rect class="blk" x="696" y="20" width="10" height="70"/>
+                <!-- down / up arrows -->
+                <path class="arrow" marker-end="url(#ah)" d="M68 92L118 108M121 168L171 183M174 231L224 248M227 286L337 312"/>
+                <path class="arrow" marker-end="url(#ah)" d="M383 312L490 287M493 248L543 231M546 183L596 168M599 108L649 92M662 55H692"/>
+                <!-- labels -->
+                <text x="56" y="14">64</text><text x="108" y="104">128</text><text x="158" y="179">256</text><text x="212" y="244">512</text>
+                <text x="344" y="342">1024</text><text x="480" y="244">512</text><text x="534" y="179">256</text><text x="586" y="104">128</text><text x="642" y="14">64</text>
+                <text x="680" y="108" class="lbl">classes</text>
+                <text class="lbl" x="4" y="58">H</text><text class="lbl" x="68" y="141">H/2</text><text class="lbl" x="118" y="210">H/4</text><text class="lbl" x="168" y="270">H/8</text><text class="lbl" x="290" y="317">H/16</text>
+                <text x="300" y="50" class="lbl" lang="en">copy &amp; concatenate</text><text x="300" y="50" class="lbl" lang="fr">copie &amp; concaténation</text>
+                <text x="20" y="360" class="lbl" lang="en">↘ conv 3×3 ×2 + max-pool 2×2   ↗ up-conv 2×2 + conv 3×3 ×2   → conv 1×1</text>
+                <text x="20" y="360" class="lbl" lang="fr">↘ conv 3×3 ×2 + max-pool 2×2   ↗ conv transposée 2×2 + conv 3×3 ×2   → conv 1×1</text>
+            </svg>
+            <figcaption><span lang="en">The “U” shape: the encoder descends, the decoder climbs back, and skip connections (dashed) bridge them at each resolution.</span><span lang="fr">La forme en « U » : l'encodeur descend, le décodeur remonte, et les connexions de saut (pointillés) les relient à chaque résolution.</span></figcaption>
+        </figure>
+        <div class="callout">
+            <p lang="en"><strong>Why skip connections?</strong> Downsampling discards precise locations. The decoder knows <em>what</em> is in the image but not exactly <em>where</em>. Concatenating the high-resolution encoder features gives it back fine details such as edges, which is what makes U-Net masks sharp.</p>
+            <p lang="fr"><strong>Pourquoi des connexions de saut ?</strong> Le sous-échantillonnage perd la localisation précise. Le décodeur sait <em>ce qu'il</em> y a dans l'image mais pas exactement <em>où</em>. Concaténer les caractéristiques haute résolution de l'encodeur lui rend les détails fins comme les contours : c'est ce qui rend les masques U-Net nets.</p>
+        </div>
+
+        <h3 id="loss"><span lang="en">Loss functions</span><span lang="fr">Fonctions de perte</span></h3>
+        <p lang="en">The network outputs a score \(z_{i,k}\) for each pixel \(i\) and class \(k\). A softmax turns the scores into probabilities, and the pixel-wise cross-entropy compares them with the ground truth \(y_{i,k} \in \{0, 1\}\):</p>
+        <p lang="fr">Le réseau produit un score \(z_{i,k}\) pour chaque pixel \(i\) et chaque classe \(k\). Un softmax transforme les scores en probabilités, et l'entropie croisée pixel par pixel les compare à la vérité terrain \(y_{i,k} \in \{0, 1\}\) :</p>
+        \[ p_{i,k} = \frac{e^{z_{i,k}}}{\sum_{c} e^{z_{i,c}}} \qquad \mathcal{L}_{CE} = -\frac{1}{N} \sum_{i=1}^{N} \sum_{k} y_{i,k} \log p_{i,k} \]
+        <p lang="en">When a class covers few pixels (a small damaged area in a large field), cross-entropy is dominated by the background. The Dice loss measures the overlap between prediction \(P\) and ground truth \(G\) directly, and is often added to it:</p>
+        <p lang="fr">Quand une classe couvre peu de pixels (une petite zone endommagée dans un grand champ), l'entropie croisée est dominée par le fond. La Dice loss mesure directement le recouvrement entre la prédiction \(P\) et la vérité terrain \(G\), et on l'ajoute souvent :</p>
+        \[ \mathcal{L}_{Dice} = 1 - \frac{2 \sum_i p_i\, g_i + \varepsilon}{\sum_i p_i + \sum_i g_i + \varepsilon} \qquad \mathrm{IoU} = \frac{|P \cap G|}{|P \cup G|} \]
+
+        <!-- ===================== PART III ===================== -->
+        <h2 id="code"><span class="part-label"><span lang="en">Part III</span><span lang="fr">Partie III</span></span><span lang="en">From equations to code</span><span lang="fr">Des équations au code</span></h2>
+
+        <h3 id="unet-code"><span lang="en">U-Net in PyTorch</span><span lang="fr">U-Net en PyTorch</span></h3>
+        <p lang="en">A compact implementation. With <code>padding=1</code>, sizes are preserved, so input height and width must be divisible by \(2^{4} = 16\).</p>
+        <p lang="fr">Une implémentation compacte. Avec <code>padding=1</code>, les tailles sont conservées : la hauteur et la largeur d'entrée doivent donc être divisibles par \(2^{4} = 16\).</p>
+<pre><code>import torch
+import torch.nn as nn
+import torch.nn.functional as F
+
+class DoubleConv(nn.Sequential):
+    """(conv 3x3 -> BatchNorm -> ReLU) x 2"""
+    def __init__(self, c_in, c_out):
+        super().__init__(
+            nn.Conv2d(c_in, c_out, 3, padding=1, bias=False), nn.BatchNorm2d(c_out), nn.ReLU(inplace=True),
+            nn.Conv2d(c_out, c_out, 3, padding=1, bias=False), nn.BatchNorm2d(c_out), nn.ReLU(inplace=True),
+        )
+
+class UNet(nn.Module):
+    def __init__(self, in_ch=3, n_classes=2, base=64, depth=4):
+        super().__init__()
+        chs = [base * 2**i for i in range(depth + 1)]      # 64, 128, 256, 512, 1024
+        self.down = nn.ModuleList([DoubleConv(in_ch, chs[0])] +
+                                  [DoubleConv(chs[i], chs[i + 1]) for i in range(depth)])
+        self.up = nn.ModuleList([nn.ConvTranspose2d(chs[i + 1], chs[i], 2, stride=2)
+                                 for i in reversed(range(depth))])
+        self.dec = nn.ModuleList([DoubleConv(2 * chs[i], chs[i]) for i in reversed(range(depth))])
+        self.head = nn.Conv2d(chs[0], n_classes, 1)
+
+    def forward(self, x):
+        skips = []
+        for i, block in enumerate(self.down):
+            x = block(x if i == 0 else F.max_pool2d(x, 2))  # downsampling x1/2
+            skips.append(x)
+        skips.pop()                                         # bottleneck: no skip
+        for up, dec in zip(self.up, self.dec):
+            x = up(x)                                       # upsampling x2
+            x = dec(torch.cat([skips.pop(), x], dim=1))     # skip connection
+        return self.head(x)                                 # logits (N, classes, H, W)</code></pre>
+
+        <h3 id="training"><span lang="en">Training</span><span lang="fr">Entraînement</span></h3>
+        <p lang="en">The Dice loss in a differentiable (“soft”) form, combined with cross-entropy:</p>
+        <p lang="fr">La Dice loss sous forme dérivable (« soft »), combinée à l'entropie croisée :</p>
+<pre><code>def dice_loss(logits, target, eps=1e-6):
+    probs = logits.softmax(dim=1)
+    onehot = F.one_hot(target, probs.shape[1]).permute(0, 3, 1, 2).float()
+    inter = (probs * onehot).sum(dim=(0, 2, 3))
+    total = probs.sum(dim=(0, 2, 3)) + onehot.sum(dim=(0, 2, 3))
+    return 1 - ((2 * inter + eps) / (total + eps)).mean()
+
+device = "cuda" if torch.cuda.is_available() else "cpu"
+model = UNet(n_classes=3).to(device)
+optimizer = torch.optim.AdamW(model.parameters(), lr=1e-3)
+cross_entropy = nn.CrossEntropyLoss()
+
+for epoch in range(50):
+    model.train()
+    for images, masks in train_loader:      # images (N,3,H,W) float, masks (N,H,W) int64
+        images, masks = images.to(device), masks.to(device)
+        logits = model(images)
+        loss = cross_entropy(logits, masks) + dice_loss(logits, masks)
+        optimizer.zero_grad()
+        loss.backward()
+        optimizer.step()</code></pre>
+
+        <h3 id="web"><span lang="en">Running the model in the browser</span><span lang="fr">Exécuter le modèle dans le navigateur</span></h3>
+        <p lang="en">Once trained, the model is exported to the ONNX format, then executed client-side with ONNX Runtime Web — no server needed, the image never leaves the visitor's device.</p>
+        <p lang="fr">Une fois entraîné, le modèle est exporté au format ONNX, puis exécuté côté client avec ONNX Runtime Web — aucun serveur nécessaire, et l'image ne quitte jamais l'appareil du visiteur.</p>
+<pre><code># Python
+model.eval()
+dummy = torch.randn(1, 3, 256, 256)
+torch.onnx.export(model, dummy, "unet.onnx", opset_version=17,
+                  input_names=["image"], output_names=["logits"],
+                  dynamic_axes={"image": {0: "batch"}, "logits": {0: "batch"}})</code></pre>
+<pre><code>// JavaScript (with onnxruntime-web loaded)
+const session = await ort.InferenceSession.create("models/unet.onnx");
+const input = new ort.Tensor("float32", pixels, [1, 3, 256, 256]); // normalised RGB
+const { logits } = await session.run({ image: input });
+// argmax over the class axis -> segmentation mask</code></pre>
+
+        <!-- ===================== NEXT ===================== -->
+        <h2 id="next"><span lang="en">What's next</span><span lang="fr">Et ensuite</span></h2>
+        <h3>Face ID</h3>
+        <p lang="en">Face recognition reuses the same building blocks with a different goal. A CNN maps each aligned face to an embedding \(f(x) \in \mathbb{R}^{128}\) with \(\lVert f(x) \rVert = 1\). It is trained with a <em>triplet loss</em>: an anchor \(a\) must be closer to a positive \(p\) (same person) than to a negative \(n\) (someone else), by a margin \(\alpha\):</p>
+        <p lang="fr">La reconnaissance faciale réutilise les mêmes briques avec un autre objectif. Un CNN associe chaque visage aligné à un embedding \(f(x) \in \mathbb{R}^{128}\) avec \(\lVert f(x) \rVert = 1\). On l'entraîne avec une <em>triplet loss</em> : une ancre \(a\) doit être plus proche d'un positif \(p\) (même personne) que d'un négatif \(n\) (une autre personne), avec une marge \(\alpha\) :</p>
+        \[ \mathcal{L} = \max\!\left(0,\; \lVert f(a) - f(p) \rVert^2 - \lVert f(a) - f(n) \rVert^2 + \alpha \right) \]
+        <p lang="en">Verification then reduces to comparing a distance with a threshold. This will be the next project documented here.</p>
+        <p lang="fr">La vérification se résume alors à comparer une distance à un seuil. Ce sera le prochain projet documenté ici.</p>
+        <h3>AgriVision</h3>
+        <p lang="en">The end goal: apply U-Net-style segmentation to aerial imagery of farmland to delineate parcels and quantify damage caused by wild boars, storms and floods. It will have <a href="index.html#agrivision">its own website</a>.</p>
+        <p lang="fr">L'objectif final : appliquer une segmentation de type U-Net aux images aériennes de terres agricoles pour délimiter les parcelles et quantifier les dégâts causés par les sangliers, les intempéries et les inondations. Il aura <a href="index.html#agrivision">son propre site</a>.</p>
+
+        <h3 id="refs"><span lang="en">References</span><span lang="fr">Références</span></h3>
+        <ol class="refs">
+            <li>O. Ronneberger, P. Fischer, T. Brox. <a href="https://arxiv.org/abs/1505.04597">U-Net: Convolutional Networks for Biomedical Image Segmentation</a>. MICCAI, 2015.</li>
+            <li>J. Long, E. Shelhamer, T. Darrell. <a href="https://arxiv.org/abs/1411.4038">Fully Convolutional Networks for Semantic Segmentation</a>. CVPR, 2015.</li>
+            <li>V. Dumoulin, F. Visin. <a href="https://arxiv.org/abs/1603.07285">A guide to convolution arithmetic for deep learning</a>. 2016.</li>
+            <li>A. Krizhevsky, I. Sutskever, G. Hinton. ImageNet Classification with Deep Convolutional Neural Networks. NeurIPS, 2012.</li>
+            <li>F. Schroff, D. Kalenichenko, J. Philbin. <a href="https://arxiv.org/abs/1503.03832">FaceNet: A Unified Embedding for Face Recognition and Clustering</a>. CVPR, 2015.</li>
+        </ol>
+    </article>
+</div>
+
+<footer class="site-footer">
+    <p>© 2026 Alexis · <a href="index.html"><span lang="en">Back to home</span><span lang="fr">Retour à l'accueil</span></a></p>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>
